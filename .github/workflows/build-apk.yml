@@ -48,5 +48,6 @@ jobs:
       - name: Upload APK artifact
         uses: actions/upload-artifact@v7
         with:
+          retention-days: 7
           name: app-${{ github.repository != 'LoliLin/journal-android-multilingual' && 'debug' || 'release' }}
           path: app/build/outputs/apk/${{ github.repository != 'LoliLin/journal-android-multilingual' && 'debug' || 'release' }}/app-*.apk
